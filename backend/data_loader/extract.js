@@ -32,10 +32,10 @@ export async function extractProduct() {
         p.category ||= row.category_code || null
         if (Number(row.price) > 0) p.price = row.price // latest valid price
         i += 1;
-        if (i === 105) {
-          ac.abort()
-          return;
-        }
+        // if (i === 105) {
+        //   ac.abort()
+        //   return;
+        // }
       }
     },{ signal: ac.signal})
   } catch (err) {
@@ -45,18 +45,4 @@ export async function extractProduct() {
     ...p,
     name: buildName(p) === p.id ? `Product ${p.id}` : buildName(p),
   }))
-}
-const data = await extractProduct()
-
-// TODO: batch insettion to be done in postgres
-const BATCH_SIZE = 10
-let batch = 1;
-let index = 0;
-
-while (index < data.length) {
-  const subArray = data.slice(index, batch * BATCH_SIZE)
-  console.log(batch, subArray)
-  index = (batch * BATCH_SIZE)
-  batch++;
-
 }
